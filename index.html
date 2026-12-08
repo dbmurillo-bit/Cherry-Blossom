@@ -1,0 +1,113 @@
+<!--===================================================================================-->
+<!--========================DIANA BERENICE MURILLO VILLASEÑOR==========================-->
+<!--================================ ENTREGABLE 4 Y 5 =================================-->
+<!--===================================================================================-->
+<!DOCTYPE html>
+<html lang="es">
+<head>
+
+<!--Meta Datos-->
+  <meta charset="UTF-8">
+  <meta name="description" content="Este desarrollo web contiene una pastelería y florería boutique">
+  <meta name="author" content="Diana Berenice Murillo Villaseñor">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<!--Titulo de la página-->
+<title>Cherry Blossom</title>
+<!--Enlaces para las apis y tipografias-->
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400..900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Italiana&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400..900&family=Cormorant+Garamond:ital,wght@0,300..700;1,300..700&family=Italiana&family=Parisienne&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400..900&family=Italiana&family=Parisienne&display=swap" rel="stylesheet">
+
+<!--Enlace a la hoja de estilo / CSS-->
+<link rel="stylesheet" href="css/style.css">
+</head>
+
+<!--=====================INICIO DE BODY=============================-->
+<body>
+ <!-- Encabezado / navegación principal -->
+  <header class="site-header" id="Inicio">
+    <a class="site-logo" href="#Cherry" aria-label="Ir al inicio">Cherry<span>Blossom</span></a>
+
+
+    <nav class="main-nav" aria-label="Navegación principal">
+      <a class="main-nav__link" href="#Inicio">Inicio</a>
+      <a class="main-nav__link" href="#Menu">Menú</a>
+      <a class="main-nav__link" href="#Contacto">Contacto</a>
+    </nav>
+
+
+    <!-- Botón del menú para pantallas pequeñas -->
+    <button class="menu-toggle" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu-principal">
+      <span class="menu-toggle__line"></span>
+      <span class="menu-toggle__line"></span>
+    </button>
+  </header>
+
+
+  <!-- Menú desplegable móvil. En escritorio se utiliza la navegación superior. -->
+  <nav class="mobile-nav" id="menu-principal" aria-label="Menú móvil" hidden>
+    <a href="#Inicio">Inicio</a>
+    <a href="#Menu">Menú</a>
+    <a href="#Contacto">Contacto</a>
+  </nav>
+
+  <!-- SECCIÓN PRINCIPAL -->
+
+  <!-- hero va a ser un carrusel de imágenes -->
+
+  <main id="inicio-hero">
+<!-- inicio de la sección del carrusel -->
+  <section id="Menu" class="carousel-section container">
+      <h2>The Pâtisserie</h2>
+
+
+
+
+      <div class="carousel" id="carousel">
+        <div class="carousel-track" id="carouselTrack">
+
+          <!-- imágen 1 - carrusel -->
+
+          <div class="carousel-slide">
+            <img src="img/hero1.jpg" alt="Cherry Blossom Pastelería">
+            <p class="carousel-caption"> A sweet little escape. </p>
+          </div>
+
+          <!-- imágen 2 - carrusel -->
+
+          <div class="carousel-slide">
+            <img src="img/hero2.jpg" alt="Pastelería y Flores">
+            <p class="carousel-caption"> Happiness is homemade. </p>
+          </div>
+
+          <!-- imágen 3 - carrusel -->
+
+          <div class="carousel-slide">
+            <img src="img/hero3.jpg" alt="Bouquet Bar">
+            <p class="carousel-caption"> Let yourself bloom. </p>
+          </div>
+
+        </div>
+
+
+        <button class="carousel-btn prev" id="carouselPrev" aria-label="Anterior">&#10094;</button>
+        <button class="carousel-btn next" id="carouselNext" aria-label="Siguiente">&#10095;</button>
+
+
+        <div class="carousel-dots" id="carouselDots"></div>
+      </div>
+     
+    </section>
+
+
+  </main>
+
+
+
+
+<script src="js/script.js"></script>
+</body>
+
+</html>
