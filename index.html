@@ -19,11 +19,7 @@
 
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
 
-<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400..900&display=swap" rel="stylesheet">
-<link href="https://fonts.googleapis.com/css2?family=Italiana&display=swap" rel="stylesheet">
-<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400..900&family=Cormorant+Garamond:ital,wght@0,300..700;1,300..700&family=Italiana&family=Jost:ital,wght@0,100..900;1,100..900&family=Parisienne&display=swap" rel="stylesheet">
-<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400..900&family=Cormorant+Garamond:ital,wght@0,300..700;1,300..700&family=Italiana&family=Parisienne&display=swap" rel="stylesheet">
-<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400..900&family=Italiana&family=Parisienne&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400..900&family=Cormorant+Garamond:ital,wght@0,300..700;1,300..700&family=Indie+Flower&family=Italiana&family=Jost:ital,wght@0,100..900;1,100..900&family=Parisienne&display=swap" rel="stylesheet">
 
 <!--Enlace a la hoja de estilo / CSS-->
 <link rel="stylesheet" href="css/style.css">
@@ -42,6 +38,17 @@
       <a class="main-nav__link" href="#Contacto">Contacto</a>
     </nav>
 
+    <!-- Botón para el carro de compras -->
+       <div class="carro-box">
+      <a class="cart-trigger" aria-label="carro-fav">
+          <i class="fa-solid fa-bag-shopping" aria-hidden="true"></i>
+          <span class="cart-trigger__count" id="cart-count">0</span>
+                 <!-- boton para los favoritos -->
+    <button class="favoritos" id="favoritos" type="button" aria-label="lista de favoritos">
+          <i class="fa-solid fa-heart" aria-hidden="true"></i>
+        </button>
+       </a>
+</div>
 
     <!-- Botón del menú para pantallas pequeñas -->
     <button class="menu-toggle" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu-principal">
@@ -64,7 +71,7 @@
 
   <main id="inicio-hero">
 <!-- inicio de la sección del carrusel -->
-  <section id="Menu" class="carousel-section container">
+  <section class="carousel-section container">
       <h2>The Pâtisserie</h2>
 
 
@@ -113,7 +120,7 @@
         <div class="section-menucherryblossom">
       
           <h2>Menú</h2>
-          <p >C'est la vie, c'est la douceur.</p>
+          <p>C'est la vie, c'est la douceur.</p>
         </div>
 
 <!-- CONTAINER DE LOS PASTELES -->
@@ -132,7 +139,7 @@
           <i class="fa-solid fa-star" aria-hidden="true"></i> Postres &amp; Flores
         </button>
       </div>
-
+  </div>
 </section>
    
   
@@ -168,7 +175,7 @@
         <h4>ABOUT US</h4>
         <ul>
           <li><a href="#Nosotros">Nosotros</a></li> <!-- PENDIENTE ENLAZAR-->
-          <li><a href="https://maps.app.goo.gl/XD2B1r438fQaEBo47" target="_blank" rel="noopener noreferrer" >Ubicación</a></li>
+          <li><a href="https://maps.app.goo.gl/XD2B1r438fQaEBo47" target="_blank" rel="noopener noreferrer">Ubicación</a></li>
         </ul>
       </div>
     </div>
@@ -192,11 +199,8 @@
 
 </footer>
 
-<!-- Enlace externo del js para íconos-->
-
 <!-- Enlace externo del js de mi carrito -->
 <script src="js/script.js"></script>
-<script src="https://kit.fontawesome.com/a2b5e6b6a7.js" crossorigin="anonymous"></script>
 
 </body>
 

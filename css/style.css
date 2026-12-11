@@ -104,6 +104,76 @@ button {
   color: var(--Verde);
 }
 
+/* Carro de compras y favoritos */
+
+.cart-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.55rem 1rem;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 248, 225, 0.35);
+  background: var(--Vainilla);
+  color: var(--Espresso);
+  font-weight: 700;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: transform 200ms ease, background-color 200ms ease;
+}
+
+.favoritos{
+  color: #A83246;
+}
+
+.cart-trigger:hover {
+  transform: translateY(-1px);
+  background: var(--Porcelana);
+}
+
+.cart-trigger__count {
+  min-width: 22px;
+  height: 22px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: var(--RosaEmpolvado);
+  color: var(--Espresso);
+  font-size: 0.75rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cart-container {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+.cart-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  text-decoration: none;
+}
+.favoritos {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  color:var(--Cereza);
+  cursor: pointer;
+}
+.favoritos i {
+  line-height: 1;
+}
 
 /* Botón hamburguesa: se muestra solo en móvil. */
 .menu-toggle {
@@ -355,7 +425,7 @@ section { padding: .7rem 0; }
   color: var(--Vainilla);
   padding: 2rem 0 1rem;
   margin-top: 4rem;
-  font-family: "Indie Flower", 'cursive';
+  font-family: "Cormorant Garamond", serif;
 }
 
 
@@ -458,7 +528,8 @@ section { padding: .7rem 0; }
   border-top: 1px solid rgba(122, 79, 217, 0.1);
   text-align: center;
   padding: 1rem 0;
-  font-size: 0.85rem;
+  font-size: 1rem;
+  font-weight: bold;
   color: var(--Cereza);
   background: var(--Vainilla);
 }
@@ -471,10 +542,6 @@ section { padding: .7rem 0; }
     text-align:center;
     align-items:center;
   }
-}
-
-
-
 
   .footer-links {
     align-items:center;
@@ -483,5 +550,5 @@ section { padding: .7rem 0; }
   
   .footer-col h4 {
     margin-bottom:0.3rem;
- 
   }
+}
