@@ -106,6 +106,12 @@ button {
 
 /* Carro de compras y favoritos */
 
+.carro-box {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
 .cart-trigger {
   display: inline-flex;
   align-items: center;
@@ -121,13 +127,10 @@ button {
   transition: transform 200ms ease, background-color 200ms ease;
 }
 
-.favoritos{
-  color: #A83246;
-}
-
 .cart-trigger:hover {
   transform: translateY(-1px);
   background: var(--Porcelana);
+  color: #A83246;
 }
 
 .cart-trigger__count {
@@ -162,14 +165,19 @@ button {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 28px;
-  height: 28px;
+  width: 34px;
+  height: 34px;
   padding: 0;
   border: none;
   border-radius: 50%;
-  background: transparent;
-  color:var(--Cereza);
+  background: var(--Vainilla);
+  color: var(--Cereza);
   cursor: pointer;
+  transition: transform 200ms ease, background-color 200ms ease;
+}
+.favoritos:hover {
+  transform: translateY(-1px);
+  background: var(--Porcelana);
 }
 .favoritos i {
   line-height: 1;
@@ -359,6 +367,12 @@ button {
 
 section { padding: .7rem 0; }
 
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
 .section-menucherryblossom { 
   text-align: center; 
   max-width: 1800px; 
@@ -416,6 +430,293 @@ section { padding: .7rem 0; }
 .category-pill.is-active {
   background: var(--RosaAntiguo);
   color: var(--Vainilla);
+}
+
+/* Cuadrícula y tarjetas de productos */
+.products-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+  gap: 1.75rem;
+}
+
+.product-card {
+  background: var(--Vainilla);
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid rgba(89, 65, 59, 0.12);
+  box-shadow: 0 8px 24px rgba(89, 65, 59, 0.08);
+  display: flex;
+  flex-direction: column;
+  transition: transform 250ms ease, box-shadow 250ms ease;
+}
+
+.product-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 30px rgba(89, 65, 59, 0.15);
+}
+
+.product-card__img-wrap {
+  position: relative;
+  height: 220px;
+  overflow: hidden;
+}
+
+.product-card__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.product-card__badge {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  background: var(--Cereza);
+  color: var(--Vainilla);
+  font-family: "Jost", sans-serif;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  padding: 0.3rem 0.75rem;
+  border-radius: 999px;
+}
+
+.product-card__body {
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.product-card__title {
+  font-family: "Cormorant Garamond", serif;
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--Espresso);
+  margin-bottom: 0.4rem;
+}
+
+.product-card__desc {
+  font-family: "Jost", sans-serif;
+  font-size: 0.88rem;
+  line-height: 1.5;
+  color: var(--Espresso);
+  opacity: 0.85;
+  margin-bottom: 1.2rem;
+  flex: 1;
+}
+
+.product-card__footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding-top: 0.85rem;
+  border-top: 1px solid rgba(89, 65, 59, 0.1);
+}
+
+.product-card__price {
+  font-family: "Jost", sans-serif;
+  font-weight: 700;
+  font-size: 1rem;
+  color: var(--Cereza);
+}
+
+.btn-add-cart {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.55rem 1rem;
+  border: none;
+  border-radius: 999px;
+  background: var(--Cereza);
+  color: var(--Vainilla);
+  font-family: "Jost", sans-serif;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 200ms ease, transform 150ms ease;
+}
+
+.btn-add-cart:hover {
+  background: var(--Espresso);
+  transform: scale(1.03);
+}
+
+/* Panel lateral del carrito de compras */
+.cart-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(89, 65, 59, 0.45);
+  z-index: 40;
+}
+
+.cart-drawer {
+  position: fixed;
+  top: 0;
+  right: 0;
+  width: min(400px, 100vw);
+  height: 100vh;
+  background: var(--Vainilla);
+  color: var(--Espresso);
+  z-index: 50;
+  display: flex;
+  flex-direction: column;
+  box-shadow: -8px 0 30px rgba(89, 65, 59, 0.2);
+  transform: translateX(100%);
+  transition: transform 300ms ease;
+}
+
+.cart-drawer.is-open {
+  transform: translateX(0);
+}
+
+.cart-drawer__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.25rem 1.5rem;
+  background: var(--Cereza);
+  color: var(--Vainilla);
+}
+
+.cart-drawer__header h3 {
+  font-family: "Cormorant Garamond", serif;
+  font-size: 1.5rem;
+  letter-spacing: 1px;
+}
+
+.cart-close-btn {
+  background: transparent;
+  border: none;
+  color: var(--Vainilla);
+  font-size: 1.25rem;
+  cursor: pointer;
+}
+
+.cart-drawer__body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.cart-empty {
+  text-align: center;
+  font-family: "Jost", sans-serif;
+  font-size: 0.95rem;
+  padding: 2rem 1rem;
+  opacity: 0.8;
+}
+
+.cart-item {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  padding: 0.75rem;
+  background: var(--Porcelana);
+  border-radius: 12px;
+}
+
+.cart-item__thumb {
+  width: 60px;
+  height: 60px;
+  border-radius: 8px;
+  object-fit: cover;
+}
+
+.cart-item__info {
+  flex: 1;
+}
+
+.cart-item__info h4 {
+  font-family: "Cormorant Garamond", serif;
+  font-size: 1.1rem;
+  color: var(--Espresso);
+}
+
+.cart-item__info p {
+  font-family: "Jost", sans-serif;
+  font-size: 0.8rem;
+  color: var(--Espresso);
+}
+
+.cart-item__controls {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-family: "Jost", sans-serif;
+  font-weight: 700;
+}
+
+.qty-btn {
+  width: 26px;
+  height: 26px;
+  border: none;
+  border-radius: 50%;
+  background: var(--RosaAntiguo);
+  color: var(--Vainilla);
+  cursor: pointer;
+}
+
+.cart-remove-btn {
+  border: none;
+  background: transparent;
+  color: var(--Cereza);
+  cursor: pointer;
+  margin-left: 0.25rem;
+}
+
+.cart-drawer__footer {
+  padding: 1.25rem 1.5rem;
+  border-top: 1px solid rgba(89, 65, 59, 0.15);
+  background: var(--Porcelana);
+}
+
+.cart-total-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: "Jost", sans-serif;
+  font-size: 1.1rem;
+  margin-bottom: 1rem;
+}
+
+.cart-actions {
+  display: flex;
+  gap: 0.75rem;
+}
+
+.btn-cart-clear {
+  flex: 1;
+  padding: 0.7rem;
+  border: 1px solid var(--Cereza);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--Cereza);
+  font-family: "Jost", sans-serif;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn-cart-checkout {
+  flex: 2;
+  padding: 0.7rem;
+  border: none;
+  border-radius: 999px;
+  background: var(--Cereza);
+  color: var(--Vainilla);
+  font-family: "Jost", sans-serif;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn-cart-checkout:hover {
+  background: var(--Espresso);
 }
 
 /* FOOTER */

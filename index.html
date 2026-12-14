@@ -19,7 +19,7 @@
 
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
 
-<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400..900&family=Cormorant+Garamond:ital,wght@0,300..700;1,300..700&family=Indie+Flower&family=Italiana&family=Jost:ital,wght@0,100..900;1,100..900&family=Parisienne&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400..900&family=Cormorant+Garamond:ital,wght@0,300..700;1,300..700&family=Italiana&family=Jost:ital,wght@0,100..900;1,100..900&family=Parisienne&display=swap" rel="stylesheet">
 
 <!--Enlace a la hoja de estilo / CSS-->
 <link rel="stylesheet" href="css/style.css">
@@ -39,16 +39,16 @@
     </nav>
 
     <!-- Botón para el carro de compras -->
-       <div class="carro-box">
-      <a class="cart-trigger" aria-label="carro-fav">
-          <i class="fa-solid fa-bag-shopping" aria-hidden="true"></i>
-          <span class="cart-trigger__count" id="cart-count">0</span>
-                 <!-- boton para los favoritos -->
-    <button class="favoritos" id="favoritos" type="button" aria-label="lista de favoritos">
-          <i class="fa-solid fa-heart" aria-hidden="true"></i>
-        </button>
-       </a>
-</div>
+    <div class="carro-box">
+      <button class="cart-trigger" id="cart-trigger" type="button" aria-label="Abrir carrito de compras">
+        <i class="fa-solid fa-cart-shopping" aria-hidden="true"></i>
+        <span class="cart-trigger__count" id="cart-count">0</span>
+      </button>
+      <!-- boton para los favoritos -->
+      <button class="favoritos" id="favoritos" type="button" aria-label="lista de favoritos">
+        <i class="fa-solid fa-heart" aria-hidden="true"></i>
+      </button>
+    </div>
 
     <!-- Botón del menú para pantallas pequeñas -->
     <button class="menu-toggle" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu-principal">
@@ -125,7 +125,7 @@
 
 <!-- CONTAINER DE LOS PASTELES -->
 
-<div class="category-bar" role="tablist" aria-label="Categorías de productos">
+      <div class="category-bar" role="tablist" aria-label="Categorías de productos">
         <button class="category-pill is-active" type="button" data-category="todos" role="tab" aria-selected="true">
           <i class="fa-solid fa-heart" aria-hidden="true"></i> Todos
         </button>
@@ -139,12 +139,40 @@
           <i class="fa-solid fa-star" aria-hidden="true"></i> Postres &amp; Flores
         </button>
       </div>
+
+      <!-- Cuadrícula dinámica de productos -->
+      <div class="products-grid" id="cherryblossom-grid"></div>
   </div>
 </section>
    
   
 
   <!-- CARRITO DE COMPRA -->
+  <div class="cart-backdrop" id="cart-backdrop" hidden></div>
+
+  <aside class="cart-drawer" id="cart-drawer" aria-hidden="true" aria-label="Carrito de compras">
+    <div class="cart-drawer__header">
+      <h3>Tu Pedido</h3>
+      <button class="cart-close-btn" id="cart-close" type="button" aria-label="Cerrar carrito">
+        <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+      </button>
+    </div>
+
+    <div class="cart-drawer__body" id="cart-items">
+      <p class="cart-empty">Tu carrito está vacío. Agrega productos desde el menú.</p>
+    </div>
+
+    <div class="cart-drawer__footer">
+      <div class="cart-total-row">
+        <span>Total:</span>
+        <strong id="cart-total">$0 MXN</strong>
+      </div>
+      <div class="cart-actions">
+        <button class="btn-cart-clear" id="cart-clear" type="button">Vaciar</button>
+        <button class="btn-cart-checkout" id="cart-checkout" type="button">Finalizar Compra</button>
+      </div>
+    </div>
+  </aside>
 
 
 
